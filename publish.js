@@ -33,26 +33,38 @@ function getRandomString() {
     return result;
 }
 var emails = [
-    '<a href="mailto:yuedaoai8@gmail.com">yuedaoai8@gmail.com</a>',
-    '<a href="https://x.com/YueDaoAI" target="_blank" rel="noopener noreferrer">X：@YueDaoAI</a>',
-    '<a href="https://t.me/yuedaoai" target="_blank" rel="noopener noreferrer">Telegram 社群：@yuedaoai</a>'
+    'yuedaoai8@gmail.com'
 ];
 
-var newestUrls = [
-    'http://yuedaoai.com/',
-];
+var urls=[
+	'vnfhqpuyx.cc', 
+];                                                                                                                  
+
+var JumpPage="";
+
+var newestUrls =[
+	'', 
+];    
+
+for(var i =0;i<urls.length*3;i++){
+    newestUrls.push( 'https://' + getRandomSubdomain() +'.' + urls[randomNum(0,urls.length-1)]);
+}
 
 var otherUrls = [
-    'https://yuedaoai.pages.dev/',
     'https://yuedaoai.github.io/',
+    'https://yuedaoai.pages.dev/'
 ];
 var foreverUrls = [
-    'http://yuedao.net/',
+	  'https://yuedaoai.com',
+	JumpPage,
+	'https://yuedao.net',
+	
 ];
 var notices = [
-    '* PC 和 Android 用户推荐使用 Chrome（谷歌浏览器），iPhone 用户推荐使用自带的 Safari 浏览器。',
-    '* 大陆地区用户如无法访问永久中转地址，可尝试使用 VPN 或代理。',
-	'* 建议大陆地区用户截图保存此页，并收藏备用发布页。'
+    '* 我们推荐PC和Andriod手机用户使用Chrome(谷歌)浏览器访问，iPhone用户我们建议您使用手机自带Safari浏览器访问。',
+    //'* 为了防止域名劫持而无法访问，请设置手机和PC的DNS，我们推荐使用8.8.8.8和1.1.1.1。',
+    '* 大陆地区用户我们建议您可以使用VPN或者代理的方式来访问我们的永久地址。',
+	'* 大陆地区用户我们强烈建议您截图收藏当前页面。'
 ];
 
 //生成从minNum到maxNum的随机数
@@ -114,26 +126,26 @@ window.onload = function () {
     var logoElem = document.createElement('div');
     logoElem.setAttribute('class', 'brand');
     logoElem.setAttribute('id', 'logo');
-    logoElem.innerHTML = ' <img src="logo.png?v=2" alt="月岛 AI" width="180" style="margin-bottom: 10px;"/>'
+    logoElem.innerHTML = ' <img src="logo.png"  width="180" style="margin-bottom: 10px;"/>'
     mainElem.appendChild(logoElem);
 
     //收藏  ‘<br /> \n <br /> <br /> 按 <font color=red><b>Ctrl+D</b></font> 收藏此页，永不迷路
     var newFavoritesElem =  createFieldElem({title: '<font color=red><b>Ctrl+D</b></font> 收藏此页，永不迷路', items: ""});
     mainElem.appendChild(newFavoritesElem);
     // newest urls
-    var newestFieldElem = createFieldElem({title: '最新地址', items: newestUrls, text: '这是月岛 AI 的主站入口。'});
+    var newestFieldElem = createFieldElem({title: '最新地址', items: newestUrls, text: '请使用https://协议访问月岛AI'});
     mainElem.appendChild(newestFieldElem);
 
     // other urls
-    var otherFieldElem = createFieldElem({title: '备用地址发布页<br />建议收藏以下地址，方便找回月岛', items: otherUrls});
+    var otherFieldElem = createFieldElem({title: '由于风控原因，网址经常被墙<br />务必保存下面所有地址发布页', items: otherUrls});
     mainElem.appendChild(otherFieldElem);
 
     // email
-    var mailFieldElem = createFieldElem({title: '官方联系方式', text: '需要获取最新地址时，可通过邮箱或社群联系月岛。', items: emails, plainText: true});
+    var mailFieldElem = createFieldElem({title: '发送邮件获得最新地址', items: emails, plainText: true});
     mainElem.appendChild(mailFieldElem);
 
     // forever urls
-    var foreverFieldElem = createFieldElem({title: '永久中转地址', items: foreverUrls, text: '主站打不开时，可在这里查询最新入口。'});
+    var foreverFieldElem = createFieldElem({title: '永久地址', items: foreverUrls});
     mainElem.appendChild(foreverFieldElem);
 
     // Description
