@@ -1,0 +1,29 @@
+* { box-sizing: border-box; }
+:root { color-scheme: light; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; }
+body { margin:0; background:#000; color:#292b2f; }
+#main { max-width:555px; padding:29px 15px 26px; margin:0 auto; }
+.brand { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; column-gap:10px; text-align:center; margin:0 0 17px; color:#fff; }
+.brand img { width:55px; height:55px; }
+.eyebrow { display:none; }
+h1 { font-weight:750; font-size:1.6rem; margin:0; }
+h1::before { content:"月岛 AI · "; }
+.intro { flex-basis:100%; color:#cfc8da; font-size:.86rem; line-height:1.6; margin:7px 0 0; }
+.field { background:#fff; border:1px solid #dadada; border-radius:11px; padding:17px 20px; margin:0 0 10px; text-align:center; }
+.field .title { font-size:1rem; margin:0 0 12px; color:#30323a; }
+.bookmark { padding:14px 12px; }
+.hint { font-size:.9rem; margin:0; font-weight:650; color:#693b9d; }
+.links { padding:0; margin:0; list-style:none; }
+.links li + li { border-top:1px solid #ece8f0; }
+.links a { display:block; border-radius:6px; min-height:44px; padding:9px 5px 10px; color:#343139; text-decoration:none; }
+.links a:hover { background:#f5effa; }
+.links a:focus-visible { outline:2px solid #693b9d; outline-offset:1px; }
+.links strong { display:block; font-size:.91rem; }
+.links a div span { display:block; color:#57565e; font-size:.8rem; line-height:1.5; margin:2px 0 4px; }
+.address { display:block; font-size:.88rem; color:#67418d; overflow-wrap:anywhere; }
+.notices { margin:0 auto; padding-left:1.15em; text-align:left; color:#4f4e57; font-size:.85rem; line-height:1.65; }
+.notices li + li { margin-top:6px; }
+@media (max-width:400px) {
+ #main { padding:22px 12px; }
+ .field { padding-inline:14px; }
+ h1 { font-size:1.24rem; }
+}
